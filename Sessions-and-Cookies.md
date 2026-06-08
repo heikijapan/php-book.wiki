@@ -66,4 +66,30 @@ session_set_cookie_params([
 
 session_start();
 ```
+### How to delete a session cookie (logout script)
+
+function logout(): void {
+   $_SESSION = [];
+
+   $params = session.get_cookie_params();
+
+   setcookie($sameName, '', [
+   'lifetime' => 0,
+   'path' => $params['path'],
+   'secure' => $params['secure'],
+   'httponly' => $params['httponly'],
+   'samesite' => $params['samesite'] ?? 'Lax'
+];
+
+   session_destroy();
+}
+```
+
+
+
+
+
+
+session_name();
+$params = session_get_cookie_params();
 
