@@ -52,6 +52,23 @@ As session cookie (PHPSSID) will be set automatically you cannot directly set it
 
 - session cookie settings must be set before `session_start();`.
 
+```php
+ini_set('session.use_strict_mode', '1'); //tells the browser not to use uninitiliazed session ID's which in other words means USE ONLY session IDs that have been initialized by the server
+ini_set('session.use_only_cookies', '1'); //use IDs from cookies only, do not use IDs from URLs.
+
+session_set_cookie_params([
+'lifetime' => 0, //cookie will be deleted when browser is closed
+'path' => '/',
+'secure' => false, //set it to TRUE in production
+'httponly' => true,
+'samesite' => 'Lax' //this protects against cross-site attacks
+]);
+
+
+
+session_start();
+
+
 
 
 
