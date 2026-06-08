@@ -67,13 +67,15 @@ session_set_cookie_params([
 session_start();
 ```
 ### How to delete a session cookie (logout script)
+This is how to destory the session and its cookie on logout.
 
+```php
 function logout(): void {
    $_SESSION = [];
 
    $params = session.get_cookie_params();
 
-   setcookie($sameName, '', [
+   setcookie(session_name(), '', [
    'lifetime' => 0,
    'path' => $params['path'],
    'secure' => $params['secure'],
@@ -86,10 +88,4 @@ function logout(): void {
 ```
 
 
-
-
-
-
-session_name();
-$params = session_get_cookie_params();
 
