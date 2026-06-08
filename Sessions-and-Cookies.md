@@ -16,6 +16,7 @@ As mentioned earlier cookies can be changed and accessed because it is in the br
 ### How to set and secure a cookie
 
 ```php
+//this has to be used for normal cookies
 setcookie($name, $value, $settings);
 
 $name = 'myFruit' //just a name for the cookie
@@ -29,6 +30,10 @@ $settings = [
    'samesite' => ChatGPT (tell me what this 'samesite' means), and also give me other settings 'none', 'secure' and 'Lax' (tell me why to use or not to use and what each setting does, what does Lax stand for?
 ];
 ```
+
+To delete a cookie is a kind of different from unsetting a SESSION. To delete a cookie we need to set it again with the same parameters but the time has to be in the past and set like this: `time() - 3600`. 
+
+`'path', 'httponly' and 'samesite'` are the settings which must always be the same when deleiting a cookie, otherwise system my create a different cookie with the same name.
 
 
 
