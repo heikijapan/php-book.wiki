@@ -17,5 +17,18 @@ As mentioned earlier cookies can be changed and accessed because it is in the br
 
 ```php
 setcookie($name, $value, $settings);
+
+$name = 'myFruit' //just a name for the cookie
+$value = 'sweet' //information we want to save into a cookie
+
+$settings = [
+   'expires' => time() + 3600 //time for the cookie to remain saved in the browser
+   'path' => '/' //at the moment cookies set for the domain root; but it can also be set for '/mambers' as well
+   'secure' => true //this tells the browser to use HTTPS only for communication; but for DEV in local environemnt this should be set to FALSE otherwise (ChatGPT please add WHY here)
+   'httponly' => true //it is better to have this set to true, cos this privents JavaScript from accessing it
+   'samesite' => ChatGPT (tell me what this 'samesite' means), and also give me other settings 'none', 'secure' and 'Lax' (tell me why to use or not to use and what each setting does, what does Lax stand for?
+];
 ```
+
+
 
