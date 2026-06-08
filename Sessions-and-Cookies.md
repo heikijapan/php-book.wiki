@@ -47,6 +47,12 @@ setcookie($sameName, '', [
 ]);
 ```
 
+### Extra steps to protect the session cookie
+As session cookie (PHPSSID) will be set automatically you cannot directly set it's settings. Therefor use this and set session cookie settings beforehand.
+
+- session cookie settings must be set before `session_start();`.
+
+
 
 
 
