@@ -64,14 +64,6 @@ session_set_cookie_params([
 'samesite' => 'Lax' //this protects against cross-site attacks
 ]);
 
-
-
 session_start();
-
-
-
-
-
-
-
+```
 
