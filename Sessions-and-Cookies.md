@@ -35,5 +35,20 @@ To delete a cookie is a kind of different from unsetting a SESSION. To delete a 
 
 `'path', 'httponly' and 'samesite'` are the settings which must always be the same when deleiting a cookie, otherwise system my create a different cookie with the same name.
 
+So, deleting a cookie looks like this:
+```php
+//this is how to delete a cookie using the same settings the cookie was set, except the time which must be in the past.
+
+setcookie($sameName, '', [
+   'expires' => time() - 3600,
+   'path' => '/',
+   'httponly' => true,
+   'samesite' => 'Lax'
+]);
+```
+
+
+
+
 
 
