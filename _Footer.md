@@ -1,1 +1,1 @@
-learning about PHP here
+Just a fitness trainer learning to code!!! My goal is to make Apps with LOVE
