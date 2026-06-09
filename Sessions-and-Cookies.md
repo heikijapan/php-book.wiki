@@ -87,5 +87,15 @@ function logout(): void {
 }
 ```
 
+- after login (and updated account info or other sensitive info) you should regenerate the session ID like this:
+
+```php
+if($_SESSION['login'] === true) {
+   session_regenerate_id(true)
+}
+```
+
+`session_regenerate_if(true)` must have (true) in the brackest because it will delete old session related data from the server when set to TRUE. If there is not value then old session data will be left on the server which is not good for security.
+
 
 
